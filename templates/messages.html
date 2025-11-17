@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>留言板</h2>
+
+{% if current_user.is_authenticated %}
+<form method="post" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="content" class="form-control" placeholder="写下你的留言..." maxlength="200" required>
+        <button class="btn btn-primary" type="submit">发送</button>
+    </div>
+</form>
+{% endif %}
+
+<div class="list-group">
+    {% for msg in messages %}
+    <div class="list-group-item">
+        <div class="d-flex justify-content-between">
+            <strong>{{ msg.user.username }}</strong>
+            <small>{{ msg.timestamp.strftime('%Y-%m-%d %H:%M') }}</small>
+        </div>
+        <p class="mb-0">{{ msg.content }}</p>
+    </div>
+    {% else %}
+    <p class="text-muted">暂无留言。</p>
+    {% endfor %}
+</div>
+{% endblock %}

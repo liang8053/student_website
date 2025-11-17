@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+{% if edit_mode %}
+    <h2>{{ '编辑博客' if not new else '新建博客' }}</h2>
+    <form method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label class="form-label">标题</label>
+            <input type="text" name="title" class="form-control" value="{{ blog.title if blog else '' }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">内容</label>
+            <textarea name="content" class="form-control" rows="6" required>{{ blog.content if blog else '' }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">封面图片（可选）</label>
+            <input type="file" name="image" class="form-control" accept="image/*">
+            {% if blog and blog.image %}
+                <div class="mt-2">
+                    <img src="{{ blog.image }}" style="max-height:150px; object-fit:cover;" class="img-thumbnail">
+                </div>
+            {% endif %}
+        </div>
+        <button type="submit" class="btn btn-primary">保存</button>
+        <a href="/" class="btn btn-secondary">取消</a>
+    </form>
+{% else %}
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h3>{{ blog.title }}</h3>
+            {% if current_user.is_authenticated and blog.author == current_user %}
+                <a href="/blog/edit/{{ blog.id }}" class="btn btn-sm btn-outline-secondary">编辑</a>
+            {% endif %}
+        </div>
+        <div class="card-body">
+            {% if blog.image %}
+                <img src="{{ blog.image }}" class="blog-img mb-3 rounded">
+            {% endif %}
+            <p>{{ blog.content | replace('\n', '<br>') | safe }}</p>
+            <small class="text-muted">作者：{{ blog.author.username }} · {{ blog.timestamp.strftime('%Y-%m-%d %H:%M') }}</small>
+        </div>
+    </div>
+    <a href="/" class="btn btn-primary mt-3">返回首页</a>
+{% endif %}
+{% endblock %}

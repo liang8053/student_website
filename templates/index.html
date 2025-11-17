@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>最新博客</h2>
+<div class="row">
+{% for blog in blogs %}
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card">
+            {% if blog.image %}
+                <img src="{{ blog.image }}" class="blog-img card-img-top" alt="博客图片">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ blog.title }}</h5>
+                <p class="card-text">{{ blog.content[:100] }}...</p>
+                <small class="text-muted">作者：{{ blog.author.username }} · {{ blog.timestamp.strftime('%Y-%m-%d') }}</small>
+                <a href="/blog/{{ blog.id }}" class="btn btn-outline-primary mt-2">阅读更多</a>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <p>暂无博客。</p>
+{% endfor %}
+</div>
+{% endblock %}

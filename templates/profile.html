@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>个人资料</h2>
+<div class="card mb-4" style="max-width: 300px;">
+    <img src="{{ current_user.avatar }}" class="avatar mx-auto mt-3" alt="头像">
+    <div class="card-body text-center">
+        <h5>{{ current_user.username }}</h5>
+        <p class="text-muted">{{ current_user.email }}</p>
+    </div>
+</div>
+
+<form method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label class="form-label">邮箱</label>
+        <input type="email" name="email" class="form-control" value="{{ current_user.email }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">更换头像（可选）</label>
+        <input type="file" name="avatar" class="form-control" accept="image/*">
+        <small class="form-text text-muted">支持 JPG/PNG，上传后立即生效</small>
+    </div>
+    <button type="submit" class="btn btn-primary">更新资料</button>
+</form>
+{% endblock %}
